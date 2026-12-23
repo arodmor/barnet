@@ -108,7 +108,8 @@ committed configuration, or two files defining one experiment, is an error.
 - `intervals`, `paths`, `samples` and `cross_checks`;
 - `agents` and `agent_intervals`, the agent table and a simulated agent table's intervals.
 
-Quote column names with dots (`"population.depth"`). Only single SELECT statements
+Quote column names with dots (`"population.depth"`). Missing values print as `—`; in
+the depth column, a missing depth is depth infinity (`None` in the configuration). Only single SELECT statements
 run, so a query cannot write files; it can still read any file DuckDB opens
 (`read_csv('...')`). `--csv PATH` and `--parquet PATH` write the full result;
 otherwise up to `--limit` rows are printed. From Python,
