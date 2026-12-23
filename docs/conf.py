@@ -104,10 +104,6 @@ html_theme_options = {
     "show_toc_level": 2,
 }
 
-# While the repository is private, its own links resolve only for signed-in readers.
-# The launch removes this exception.
-linkcheck_ignore = [r"https://github\.com/arodmor/barnet.*"]
-
 
 def _scripts(app: Sphinx) -> Path:
     """Put the repository's scripts/ on the import path, and return it."""
