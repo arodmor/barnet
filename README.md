@@ -43,6 +43,8 @@ arms = results.table[~results.table["reference"]]
 print(arms[["population.depth", "trade_rate", "price_variance", "dispersion_gap"]])
 ```
 
+The results table stores the fully rational depth, k = infinity (`None` in the configuration), as a missing value, so the depth column prints it as `<NA>`; the reports of `barnet analyze` print it as `infinity`.
+
 In this run, at depth 1 some offers are rejected and prices disperse more than under full rationality (a positive dispersion gap). At depths 2 and 3 the gap is zero, as at the benchmark.
 
 <!-- quickstart-end -->

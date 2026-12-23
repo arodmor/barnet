@@ -82,8 +82,10 @@ arms = stored.table[~stored.table["reference"]]
 arms[["population.depth", "replication", "trade_rate", "price_variance", "dispersion_gap"]]
 ```
 
-Market W is deterministic (its network and types are given), so the replications
-agree; on a random topology each replication draws a new market.
+The results table stores depth infinity as a missing value, so it prints as `<NA>`
+(select those rows with `arms["population.depth"].isna()`); the reports of
+`barnet analyze` print it as `infinity`. Market W is deterministic (its network and
+types are given), so the replications agree; on a random topology each replication draws a new market.
 
 ## From Python
 

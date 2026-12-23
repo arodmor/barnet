@@ -115,7 +115,8 @@ assert (_rows[_rows["population.depth"].isna()]["rejection_rate"] == 0.0).all()
 ```
 
 `breakdown_cost` is $(c^{\mathrm{pro}} + c^{\mathrm{app}})$ times the rejection rate,
-and `welfare` is the gains from trade minus it. A depth of `None` is unbounded depth:
+and `welfare` is the gains from trade minus it. A depth of `None` is unbounded depth
+(k = infinity), which the results table stores as a missing value and prints as `<NA>`:
 those agents play the selected equilibrium, and so do the reference runs, so they make
 no rejected offer. Depth-k agents each solve their own local model, with the market's
 costs and its true $q$ and $\delta$. A proposer offers her estimate of the receiver's
