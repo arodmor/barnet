@@ -1,0 +1,26 @@
+# The public-content check (scripts/public_content.py) on every pull request and every
+# push to main, Markdown included. Runs only once the repository is public; until then
+# the Export workflow runs it on the exported tree.
+name: Public content
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-content:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The check needs only the standard library, so it runs before any environment exists.
+      - run: python3 scripts/public_content.py check .

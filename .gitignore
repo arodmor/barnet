@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.env
+.claude/settings.local.json
+
+# LaTeX / Quarto build outputs
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.run.xml
+*.synctex.gz
+*.toc
+.quarto/
+build/
+
+# Test coverage data
+.coverage
+.coverage.*
+
+# Experiment results (the store of `barnet run`)
+/experiments/
+
+# The build record (scripts/build_record.py), generated at build time
+src/barnet/_build.py
+
+# The documentation build
+docs/_build/
+docs/reference/generated/
+docs/reference/configuration.md
+docs/reference/experiment-config.schema.json
+docs/tutorials/notebooks/

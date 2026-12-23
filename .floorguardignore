@@ -1,0 +1,8 @@
+# Paths exempt from the floor guard (globs). Each line needs a reason.
+# The guard and its tests necessarily contain the patterns they detect.
+scripts/floor_guard.py
+tests/scripts/test_floor_guard.py
+# The public-content check and its tests name the private files they look for;
+# the guard reads one of those names as an unfinished-work marker.
+scripts/public_content.py
+tests/scripts/test_public_content.py

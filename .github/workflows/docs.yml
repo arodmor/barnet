@@ -1,0 +1,57 @@
+# Builds the documentation on every ready pull request and push to main:
+# warnings are errors, the links are checked, and the site is uploaded as an artifact
+# (docs-html) to read a pull request's pages. Read the Docs publishes main and the tags.
+name: Docs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: &paths
+      - "docs/**"
+      - "src/**"
+      - "scripts/**"
+      - "Makefile"
+      - "*.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/docs.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  docs:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      # PGF figures are measured and tested with pdflatex.
+      - name: Install LaTeX
+        run: >-
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends
+          texlive-latex-base texlive-latex-recommended texlive-pictures
+      - run: uv sync --locked --group docs
+      - run: make docs
+      - run: make docs-linkcheck
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs-html
+          path: docs/_build/html/

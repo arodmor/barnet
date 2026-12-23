@@ -1,0 +1,24 @@
+# Read the Docs builds the documentation as `make docs` and the CI docs job do: the
+# locked docs dependency group, the same uv, Python and LaTeX (for the PGF tutorial),
+# warnings as errors. tests/test_project_files.py keeps the commands in step.
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+  apt_packages: [texlive-latex-base, texlive-latex-recommended, texlive-pictures]
+  jobs:
+    # The version comes from the git tags (hatch-vcs); the clone is shallow.
+    post_checkout:
+      - git fetch --unshallow --tags || true
+    create_environment:
+      - pip install uv==0.11.32
+    install:
+      - uv sync --locked --group docs
+    build:
+      html:
+        - uv run --group docs sphinx-build -E -W --keep-going -b html docs $READTHEDOCS_OUTPUT/html
+
+sphinx:
+  configuration: docs/conf.py

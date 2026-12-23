@@ -1,0 +1,190 @@
+[project]
+name = "barnet"
+dynamic = ["version"]
+description = "Bargaining agents in networked markets: price dispersion under bounded rationality"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Antonio Rodriguez-Moral", email = "antonio.rodriguez.moral@gmail.com" }]
+maintainers = [{ name = "Antonio Rodriguez-Moral", email = "antonio.rodriguez.moral@gmail.com" }]
+keywords = [
+    "bargaining",
+    "networks",
+    "price dispersion",
+    "bounded rationality",
+    "agent-based simulation",
+    "market design",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+# Lower bounds: the oldest releases within the SPEC 0 window (2 years) with which the
+# whole suite passes, checked with the lowest direct versions. No upper bounds.
+dependencies = [
+    "duckdb>=2.0",
+    "joblib>=1.5",
+    "matplotlib>=3.10",
+    "networkx>=3.5",
+    "numpy>=2.2",
+    "pandas>=2.3",
+    "pyarrow>=19",
+    "pydantic>=2.11",
+    "salib>=1.5.1",
+    "scipy>=1.15",
+    "sympy>=1.14",
+]
+
+[project.urls]
+Documentation = "https://barnet.readthedocs.io"
+Repository = "https://github.com/arodmor/barnet"
+Issues = "https://github.com/arodmor/barnet/issues"
+Changelog = "https://github.com/arodmor/barnet/blob/main/CHANGELOG.md"
+
+[project.scripts]
+barnet = "barnet.experiments.cli:console"
+
+[build-system]
+requires = ["hatchling>=1.27", "hatch-vcs>=0.5"]
+build-backend = "hatchling.build"
+
+# The version comes from git tags (vX.Y.Z); untagged commits give development versions.
+[tool.hatch.version]
+source = "vcs"
+
+# Every build records the commit it comes from (scripts/build_record.py).
+[tool.hatch.build.hooks.custom]
+path = "scripts/build_record.py"
+
+[tool.hatch.build]
+# Generated at build time and ignored by git, but shipped.
+artifacts = ["src/barnet/_build.py"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/barnet"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/barnet",
+    "/tests",
+    "/scripts/build_record.py",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CITATION.cff",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[project.optional-dependencies]
+negmas = [
+    "negmas==0.15.4",
+]
+
+[dependency-groups]
+dev = [
+    "hatchling>=1.33.0",
+    "hypothesis>=6.170.17",
+    "jupytext>=1.19.7",
+    "packaging>=26.4",
+    "pandas-stubs>=3.1.0.261029",
+    "pyright>=1.1.414",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.15.7",
+    "scipy-stubs>=1.18.1.1",
+]
+docs = [
+    "autodoc-pydantic>=2.2.0",
+    "jupytext>=1.19.7",
+    "myst-nb>=1.4.0",
+    "numpydoc>=1.11.0",
+    "pydata-sphinx-theme>=0.24.0",
+    "sphinx>=9.1.1",
+    "sphinx-argparse>=0.6.1",
+    "sphinx-design>=0.8.0",
+]
+
+# Quality gates: numbers and rationale live in CONSTRAINTS.md (the canonical source).
+
+[tool.ruff]
+line-length = 99
+
+[tool.ruff.lint]
+select = [
+    "F", "E", "W",   # pyflakes, pycodestyle
+    "I",             # import order
+    "N",             # naming
+    "D",             # docstrings (numpy convention)
+    "ANN",           # type annotations
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "SIM",           # simplify
+    "C4",            # comprehensions
+    "RET",           # returns
+    "ARG",           # unused arguments
+    "ERA",           # commented-out code
+    "T20",           # print statements
+    "PT",            # pytest style
+    "PERF",          # performance anti-patterns
+    "NPY",           # numpy
+    "PL",            # pylint subset
+    "RUF",           # ruff-specific
+]
+ignore = [
+    "PLR0913",  # many arguments: model functions legitimately take (v, c, delta, ...)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN", "PLR2004"]  # tests: names document intent; literals are expected values
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingModuleSource = "none"
+
+[tool.pytest.ini_options]
+minversion = "9"
+# The docstrings' examples run as doctests.
+testpaths = ["tests", "src/barnet"]
+addopts = ["--strict-markers", "--strict-config", "-ra", "--doctest-modules"]
+doctest_optionflags = ["ELLIPSIS", "NORMALIZE_WHITESPACE"]
+xfail_strict = true
+log_level = "INFO"
+# Warnings are errors. The minimum-versions CI job turns them back into warnings, since
+# old releases of the dependencies warn about their own deprecations.
+filterwarnings = ["error"]
+markers = [
+    "conjecture_check: numerical evidence for a conjecture (a research project's register), not a theorem test",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["barnet"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+# Scientific Python repo review (sp-repo-review): checks not adopted, with why.
+[tool.repo-review]
+ignore = [
+    "PY006",  # pre-commit: `make check-fast` after every edit and CI on every ready PR do this job
+    "PY007",  # nox/tox: the Makefile is the task runner (make check-fast, check, dist-check)
+    "MY100",  # mypy-style config: the type checker is pyright in strict mode ([tool.pyright])
+    "SEC001", # zizmor in pre-commit: zizmor is run at review; its findings are fixed or recorded
+]

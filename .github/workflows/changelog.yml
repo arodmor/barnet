@@ -1,0 +1,36 @@
+# A ready pull request that changes the package's code also updates CHANGELOG.md, part of
+# the definition of done (CONTRIBUTING.md). A change with nothing for users to
+# read (a refactor, an internal fix, tests) is labeled no-changelog instead.
+name: Changelog
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+    paths:
+      - "src/barnet/**"
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    if: >-
+      !github.event.pull_request.draft
+      && !contains(github.event.pull_request.labels.*.name, 'no-changelog')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: CHANGELOG.md changes with src/barnet
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed="$(git diff --name-only "$BASE...$HEAD")"
+          if ! grep -qx "CHANGELOG.md" <<< "$changed"; then
+            echo "::error::This pull request changes src/barnet but not CHANGELOG.md. Add an entry under [Unreleased], or label it no-changelog if nothing changes for users."
+            exit 1
+          fi

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d0" for="node" attr.name="side" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="b0">
+      <data key="d0">buyer</data>
+    </node>
+    <node id="b1">
+      <data key="d0">buyer</data>
+    </node>
+    <node id="b2">
+      <data key="d0">buyer</data>
+    </node>
+    <node id="s0">
+      <data key="d0">seller</data>
+    </node>
+    <node id="s1">
+      <data key="d0">seller</data>
+    </node>
+    <edge source="b0" target="s0" />
+    <edge source="b1" target="s0" />
+    <edge source="b1" target="s1" />
+    <edge source="b2" target="s1" />
+  </graph>
+</graphml>

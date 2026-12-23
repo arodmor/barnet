@@ -1,0 +1,128 @@
+# Checks every ready pull request and every push to main (CONSTRAINTS.md).
+# Draft pull requests are not checked: a session works under a draft and marks it ready
+# when its gate is met, so CI runs on finished work.
+name: CI
+
+# Changes only to Markdown skip CI, except README.md (its quickstart is a test) and
+# CONSTRAINTS.md (the floor guard reads it). Later patterns override earlier ones.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: &paths
+      - "**"
+      - "!**.md"
+      - "README.md"
+      - "CONSTRAINTS.md"
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  check-fast:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked
+      - run: make check-fast
+
+  test:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ matrix.python }}
+      # PGF figures are measured and tested with pdflatex.
+      - name: Install LaTeX
+        run: >-
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends
+          texlive-latex-base texlive-latex-recommended texlive-pictures
+      - run: uv sync --locked
+      - run: make test
+
+  minimum-versions:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+      # PGF figures are measured and tested with pdflatex.
+      - name: Install LaTeX
+        run: >-
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends
+          texlive-latex-base texlive-latex-recommended texlive-pictures
+      # Every direct dependency at its lowest allowed version. The optional negmas extra
+      # holds pyarrow at 22 in a universal resolution, so pyarrow's own floor (19) is
+      # installed explicitly.
+      - run: uv sync --resolution lowest-direct
+      - run: uv pip install "pyarrow==19.0.0"
+      # Old releases warn about their own deprecations: warnings stay warnings here.
+      - run: uv run --no-sync pytest -m "not conjecture_check" -n 4 -W default
+
+  floor-guard:
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked
+      - run: make floor-guard BASE="origin/${BASE_REF}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+
+  distribution:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked
+      - run: make dist-check

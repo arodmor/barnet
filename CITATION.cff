@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use barnet in your research, please cite it as below."
+title: "barnet: bargaining agents in networked markets"
+type: software
+authors:
+  - family-names: Rodriguez-Moral
+    given-names: Antonio
+    email: antonio.rodriguez.moral@gmail.com
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/arodmor/barnet"
+abstract: >-
+  A simulation platform for price formation in stationary bipartite buyer-seller
+  networks with boundedly rational (depth-k) agents, benchmarked against Talamàs's
+  fully rational equilibrium.
+keywords:
+  - bargaining
+  - networks
+  - price dispersion
+  - bounded rationality
+  - agent-based simulation

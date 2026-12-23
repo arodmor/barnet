@@ -1,0 +1,6 @@
+# Conjecture-like IDs that may appear in the public tree, read by
+# scripts/public_content.py. One entry a line: ID, path glob, then "# reason".
+C0 src/barnet/conjectures.py  # the neutral example conjecture ID in a docstring
+C0 tests/*  # the neutral example conjecture ID in tests
+C99 tests/test_evidence_trace.py  # the neutral example of an unknown conjecture ID
+C4 pyproject.toml  # ruff's flake8-comprehensions rule code, not a conjecture
