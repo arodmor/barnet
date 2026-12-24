@@ -104,14 +104,14 @@ _Avoid_: mechanism (NegMAS's term, used only inside the NegMAS adapter)
 The cutoff equations of a set of agents, with their types, links and weights χ, and possibly some agents whose surplus is fixed (pinned). A **market** gives one; an agent's **local model** gives another.
 
 **Cutoff price**:
-The price that decides whether an agent accepts an **offer**: a buyer accepts any offer at or below hers, a seller any at or above hers. Without a **breakdown cost** it is the price at which she is indifferent between trading now and waiting. With one, rejecting costs her $c^{\mathrm{app}}$, so she accepts an offer worth up to $c^{\mathrm{app}}$ less than her surplus $z_i$, but none below her own type: her cutoff is her type minus (a buyer) or plus (a seller) her **cutoff surplus** $\max(z_i - c^{\mathrm{app}}, 0)$.
+The price that decides whether an agent accepts an **offer**: a buyer accepts any offer at or below hers, a seller any at or above hers. Without a **breakdown cost** it is the price at which she is indifferent between trading now and waiting. With one, rejecting costs her $\kappa$, so she accepts an offer worth up to $\kappa$ less than her surplus $z_i$, but none below her own type: her cutoff is her type minus (a buyer) or plus (a seller) her **cutoff surplus** $\max(z_i - \kappa, 0)$.
 _Avoid_: reservation price, threshold, reservation value
 
 **Preferred partner**:
 The neighbor an agent makes her **offer** to in equilibrium: for a buyer, the neighboring seller with the lowest **cutoff price**. With a **breakdown cost** it is her **target** in the **selected equilibrium**, which need not have the lowest cutoff.
 
 **Cutoff surplus**:
-The surplus $r_j$ an agent gives up to accept an **offer** at her **cutoff price**: $z_j$ without a **breakdown cost**, $\max(z_j - c^{\mathrm{app}}, 0)$ with one (prices bounded to $[c_s, v_b]$).
+The surplus $r_j$ an agent gives up to accept an **offer** at her **cutoff price**: $z_j$ without a **breakdown cost**, $\max(z_j - \kappa, 0)$ with one (prices bounded to $[c_s, v_b]$).
 
 **Target**:
 The neighbor an agent proposes to in a pure profile, or none (no **offer**). An offer to a neighbor is *available* when the pair's gains cover the neighbor's **cutoff surplus**.
@@ -221,13 +221,13 @@ The **events** of a simulated **run**, in order, with the period each belongs to
 What happens in the **periods** of a **run**, proposer by proposer, with the share of periods each takes: exact for an evaluation, empirical for an **event log**. Every metric is computed from one.
 
 **Welfare**:
-The gains from trade per **period** net of the **breakdown costs** paid: the mean of $v_b - c_s$ over periods, counting periods without a trade as 0, minus $(c^{\mathrm{pro}} + c^{\mathrm{app}})$ times the share of periods with a rejected **offer**. Without breakdown costs, the gains from trade.
+The gains from trade per **period** net of the **breakdown costs** paid: the mean of $v_b - c_s$ over periods, counting periods without a trade as 0, minus $(\kappa_{\mathrm{p}} + \kappa)$ times the share of periods with a rejected **offer**. Without breakdown costs, the gains from trade.
 
 **Agent surplus**:
 An agent's gain from trade per **period**, $v - p$ for a **buyer** and $p - c$ for a **seller**, net of the **breakdown costs** she paid. The agents' surpluses sum to **welfare**.
 
 **Breakdown cost**:
-A fixed cost paid when an **offer** is rejected: $c^{\mathrm{pro}}$ by the **proposer**, $c^{\mathrm{app}}$ by the **receiver** who rejects it. Common to every agent in the role, common knowledge and anticipated; 0 in the baseline, and $c^{\mathrm{pro}} > 0$ whenever $c^{\mathrm{app}} > 0$ (Q-C, 2026-12-18).
+A fixed cost paid when an **offer** is rejected: $\kappa_{\mathrm{p}}$ by the **proposer**, $\kappa$ by the **receiver** who rejects it. Common to every agent in the role, common knowledge and anticipated; 0 in the baseline, and $\kappa_{\mathrm{p}} > 0$ whenever $\kappa > 0$ (Q-C, 2026-12-18).
 _Avoid_: rejection penalty, disagreement cost
 
 **Agent table**:

@@ -15,7 +15,7 @@ chi_i is Talamàs's alpha (Prop. 2.2).
 Algorithm A runs in floating point or, in exact mode, in fractions (``barnet.exact``):
 its steps are rational, so exact mode gives exact cutoffs and exact ties.
 
-With a positive breakdown cost c^app on the approached agent, the equilibrium is the one
+With a positive breakdown cost κ on the approached agent, the equilibrium is the one
 chosen by the selection of :mod:`barnet.talamas.breakdown`, in exact mode only.
 """
 
@@ -86,7 +86,7 @@ class Equilibrium[N: (float, Fraction)]:
     rho
         Each agent's equilibrium cutoff price: the price at which she accepts an offer,
         v - r for a buyer and c + r for a seller, with r her cutoff surplus,
-        max(z - c^app, 0); r = z without costs.
+        max(z - κ, 0); r = z without costs.
     z
         Each agent's equilibrium surplus.
     chi

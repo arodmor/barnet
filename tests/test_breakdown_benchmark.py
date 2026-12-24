@@ -1,6 +1,6 @@
 """The k = ∞ benchmark with breakdown costs.
 
-With a positive approached cost c^app, ``solve`` returns the equilibrium chosen by the
+With a positive approached cost κ, ``solve`` returns the equilibrium chosen by the
 decided selection (``docs/explanation/model.md``): prices bounded to
 [c_s, v_b], best responses from Algorithm A's profile. Expected values are independent of
 barnet: the exact examples of the benchmark's working note, and the fixture that its reference
@@ -40,7 +40,7 @@ def test_bilateral_market_with_equal_q_keeps_talamas_surpluses(approached: F):
 
 
 def test_bilateral_prices_move_by_the_cost_toward_the_proposer():
-    # Prop. 5.1 under bounded prices: each price moves min(c^app, z^T) = 1/20.
+    # Prop. 5.1 under bounded prices: each price moves min(κ, z^T) = 1/20.
     equilibrium = solve(_bilateral(F(1, 20)), arithmetic="exact")
     assert equilibrium.rho == {
         "b": F(1, 2) - F(9, 50) + F(1, 20),
@@ -69,7 +69,7 @@ def test_bilateral_surpluses_return_to_talamas_once_both_cutoff_surpluses_are_ze
 
 
 def test_example_4_1_selects_the_equilibrium_talamas_profile_starts_in():
-    # Three equilibria at c^app = 1/20; Talamàs's profile has b target the cheaper s0,
+    # Three equilibria at κ = 1/20; Talamàs's profile has b target the cheaper s0,
     # and it is already an equilibrium at the cost (round 0).
     market = exact_market(
         {"b": F(1, 2)},
@@ -139,7 +139,7 @@ def test_a_tie_without_the_current_target_goes_to_the_first_neighbor_in_id_order
 
 
 def test_rounds_are_the_largest_over_components():
-    # survey-78 has two components with links (3 and 8 agents); at c^app = 1/5 one of
+    # survey-78 has two components with links (3 and 8 agents); at κ = 1/5 one of
     # them takes a round of best responses.
     equilibrium, expected = _solve_fixture("survey-78", "1/5")
     assert equilibrium.rounds == expected["rounds"] == 1
@@ -265,7 +265,7 @@ def test_an_exact_experiment_sweeping_the_approached_cost_plays_the_benchmark(tm
     assert (free["trade_rate"], costly["trade_rate"]) == (1.0, 1.0)
     # Floats of three terms near 0.4: a few ulps, far below 1e-15.
     assert_close(costly["welfare"], (0.4 + 0.4 + 0.39) / 3, 1e-15)
-    # Prices at c^app = 1/20: b pays s0's cutoff c + r = 1/10 + 33/140 - 1/20; each
+    # Prices at κ = 1/20: b pays s0's cutoff c + r = 1/10 + 33/140 - 1/20; each
     # seller asks b's cutoff v - r = 1/2 - (3/35 - 1/20).
     to_seller, to_buyer = 0.1 + 33 / 140 - 0.05, 0.5 - (3 / 35 - 0.05)
     assert_close(costly["price_mean"], (to_seller + 2 * to_buyer) / 3, 1e-15)

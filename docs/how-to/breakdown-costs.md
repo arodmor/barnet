@@ -7,8 +7,8 @@ kernelspec:
 # Add breakdown costs
 
 In Talamàs's market a rejected offer costs nothing but the period. A **breakdown cost**
-makes it cost more: the proposer of a rejected offer pays $c^{\mathrm{pro}}$ and the
-agent who rejects it pays $c^{\mathrm{app}}$. This guide sets the costs, reads the
+makes it cost more: the proposer of a rejected offer pays $\kappa_{\mathrm{p}}$ and the
+agent who rejects it pays $\kappa$. This guide sets the costs, reads the
 equilibrium they select, sweeps them in an experiment, and lists what barnet decided
 and what it does not support. The model behind it is in
 [The model](../explanation/model.md#cutoff-prices).
@@ -114,7 +114,7 @@ assert (_depth_2["rejection_rate"] == 1.0).all()
 assert (_rows[_rows["population.depth"].isna()]["rejection_rate"] == 0.0).all()
 ```
 
-`breakdown_cost` is $(c^{\mathrm{pro}} + c^{\mathrm{app}})$ times the rejection rate,
+`breakdown_cost` is $(\kappa_{\mathrm{p}} + \kappa)$ times the rejection rate,
 and `welfare` is the gains from trade minus it. A depth of `None` is unbounded depth
 (k = infinity), which the results table stores as a missing value and prints as `<NA>`:
 those agents play the selected equilibrium, and so do the reference runs, so they make
@@ -130,12 +130,12 @@ These choices were made on 2026-12-18, with the benchmark's derivation:
 
 - **Bounded prices.** Prices stay within $[c_s, v_b]$: an agent may accept an offer that
   leaves her nothing, to avoid the cost, but not one below her type. So an agent's
-  cutoff surplus is $\max(z_j - c^{\mathrm{app}}, 0)$, not $z_j - c^{\mathrm{app}}$.
+  cutoff surplus is $\max(z_j - \kappa, 0)$, not $z_j - \kappa$.
 - **The selection.** barnet starts from Algorithm A's preferred partners and lets
   every agent best-respond at once, round by round, until no one changes target. A tie
   keeps the current target, else goes to no offer, else to the first neighbor in id
   order. Each connected component is selected separately.
-- **$c^{\mathrm{pro}} > 0$ whenever $c^{\mathrm{app}} > 0$.** A configuration with
+- **$\kappa_{\mathrm{p}} > 0$ whenever $\kappa > 0$.** A configuration with
   only an approached cost is refused.
 
 The costs are common to every agent in a role, common knowledge, and anticipated by

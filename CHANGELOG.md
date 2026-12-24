@@ -4,6 +4,10 @@ All notable changes to barnet are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+
+- **Symbols of the breakdown costs:** the documentation and docstrings write κ for the approached agent's cost and κ_p for the proposer's (0.1.0 wrote c^app and c^pro), so that they no longer look like a seller's cost c_s. Only the notation changes: configuration fields, attributes and results columns keep their names.
+
 ### Fixed
 
 - **Depth infinity in results tables, explained:** the README quickstart and the how-to guides that print a results table (*Run an experiment*, *Add breakdown costs*, *Query the store*) now say that a missing depth (`<NA>`, or `—` in `barnet query`) is k = infinity, the fully rational depth, which the reports of `barnet analyze` print as `infinity`.

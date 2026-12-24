@@ -335,7 +335,7 @@ class Surplus(AgentOutcome):
     """Her gain from trade per period, net of the breakdown costs she paid.
 
     A trade gives v - p to its buyer and p - c to its seller; a rejected offer costs its
-    proposer c^pro and its receiver c^app. The agents' surpluses sum to the run's welfare.
+    proposer κ_p and its receiver κ. The agents' surpluses sum to the run's welfare.
 
     Parameters
     ----------

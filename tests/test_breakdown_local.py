@@ -172,7 +172,7 @@ def test_a_prior_local_solve_with_an_approached_cost_is_refused():
 
 
 def test_local_cutoffs_report_their_models_rounds():
-    # ties-first-0 at c^app = 1/5 takes one round of best responses (the fixture); at
+    # ties-first-0 at κ = 1/5 takes one round of best responses (the fixture); at
     # unbounded depth every agent's model is that market.
     entry = survey_entry("ties-first-0")
     market = survey_market(entry, "1/5")
@@ -228,7 +228,7 @@ def _by_agent(cutoffs: LocalCutoffs[F]) -> tuple[object, ...]:
 
 @pytest.mark.parametrize("depth", [1, 2, 3, 4, 5, None])
 def test_tree_unravelling_and_the_induced_subgraph_agree_on_a_tree_market(depth: int | None):
-    # survey-78 is a forest; at c^app = 1/5 some local selections take a round, so the
+    # survey-78 is a forest; at κ = 1/5 some local selections take a round, so the
     # models' selections, not only Algorithm A, are compared.
     market = survey_market(survey_entry("survey-78"), "1/5")
     for agent in market.agents:
@@ -271,7 +271,7 @@ def _market_config(entry: dict[str, Any], approached: float) -> dict[str, Any]:
 def test_an_exact_experiment_over_depths_records_rejections_costs_and_net_welfare(
     tmp_path: Path,
 ):
-    # survey-21 at c^app = 1/20: depth-1, -2 and -3 agents make offers that are rejected.
+    # survey-21 at κ = 1/20: depth-1, -2 and -3 agents make offers that are rejected.
     config = ExperimentConfig.model_validate(
         {
             "name": "depths-with-costs",
@@ -297,7 +297,7 @@ def test_an_exact_experiment_over_depths_records_rejections_costs_and_net_welfar
     depths = [by_depth[k] for k in (1, 2, 3)]
     assert all(r["rejection_rate"] > 0 for r in depths)
     for row in (*depths, by_depth[None]):
-        # c^pro + c^app = 0.06 per rejected offer; a product and a sum of floats.
+        # κ_p + κ = 0.06 per rejected offer; a product and a sum of floats.
         assert_close(row["breakdown_cost"], 0.06 * row["rejection_rate"], 1e-15)
     # Unbounded depth is the benchmark: no rejections, the same net welfare, no gap.
     unbounded = by_depth[None]

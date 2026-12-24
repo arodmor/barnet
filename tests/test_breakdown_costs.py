@@ -1,6 +1,6 @@
 """Breakdown costs on the market, in payoffs and metrics.
 
-A rejected offer costs its proposer c^pro and the approached agent c^app (``design/01``
+A rejected offer costs its proposer κ_p and the approached agent κ (``design/01``
 §8). Zero-cost configurations
 keep every key and result; runs this version cannot compute are refused when the
 configuration is validated.
@@ -297,10 +297,10 @@ PAYOFF_MARKET: dict[str, Any] = {
 }
 # Each agent proposes with probability 1/5:
 # - b0 offers s0 0.5 >= 0.4: trade, b0 gains 0.5 and s0 0.5;
-# - b1 offers s0 0.3 < 0.4: rejected, b1 pays c^pro and s0 pays c^app;
+# - b1 offers s0 0.3 < 0.4: rejected, b1 pays κ_p and s0 pays κ;
 # - b2 makes no offer;
 # - s0 offers b0 0.6 <= 0.6: trade, b0 gains 0.4 and s0 0.6;
-# - s1 offers b2 0.5 > 0.3: rejected, s1 pays c^pro and b2 pays c^app.
+# - s1 offers b2 0.5 > 0.3: rejected, s1 pays κ_p and b2 pays κ.
 PAYOFF_STRATEGIES: dict[str, Any] = {
     "b0": {"receiver": "s0", "offer": 0.5, "cutoff": 0.6},
     "b1": {"receiver": "s0", "offer": 0.3, "cutoff": 0.7},

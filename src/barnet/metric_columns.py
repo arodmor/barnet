@@ -183,7 +183,7 @@ class Welfare(Metric):
 
 @metrics.register
 class BreakdownCostMetric(Metric):
-    """The breakdown costs paid per period: (c^pro + c^app) times the rejection mass.
+    """The breakdown costs paid per period: (κ_p + κ) times the rejection mass.
 
     Welfare is net of them, so gross gains from trade are ``welfare + breakdown_cost``.
     Not in :func:`default_metrics`, so default metric lists and the run ids keyed by

@@ -217,10 +217,10 @@ class BuyerSellerMarket:
         The drawn pairs the topology erased while drawing the network (an erased
         configuration model's; :class:`~barnet.topologies.CountedNetwork`); 0 if omitted.
     proposer_cost
-        The proposer cost c^pro, what the proposer of a rejected offer pays; 0 if
+        The proposer cost κ_p, what the proposer of a rejected offer pays; 0 if
         omitted.
     approached_cost
-        The approached cost c^app, what the agent who rejects an offer pays; 0 if
+        The approached cost κ, what the agent who rejects an offer pays; 0 if
         omitted. A positive approached cost needs a positive proposer cost and a common
         discount factor (the breakdown-cost benchmark assumes one).
 

@@ -13,20 +13,20 @@ from barnet.type_assignments import TypeAssignment, type_assignments
 
 
 class BreakdownCost(Component):
-    """The fixed costs of a rejected offer: c^pro to its proposer, c^app to the approached.
+    """The fixed costs of a rejected offer: κ_p to its proposer, κ to the approached.
 
     Both are common to every agent in the role, common knowledge and anticipated
     (``design/01`` §8; decided 2026-12-18). With both 0, the default, the protocol is
     the baseline's. A positive approached cost needs a positive proposer cost: with
-    c^pro = 0 an agent could make an offer she knows is rejected at no cost to herself.
+    κ_p = 0 an agent could make an offer she knows is rejected at no cost to herself.
 
     Parameters
     ----------
     proposer
-        The proposer cost c^pro, paid by the proposer of a rejected offer; finite and
+        The proposer cost κ_p, paid by the proposer of a rejected offer; finite and
         at least 0.
     approached
-        The approached cost c^app, paid by the agent who rejects it; finite and at
+        The approached cost κ, paid by the agent who rejects it; finite and at
         least 0, and 0 unless ``proposer`` is positive.
 
     Raises

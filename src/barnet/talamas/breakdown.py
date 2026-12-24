@@ -1,13 +1,13 @@
 """The k = ∞ benchmark with breakdown costs: the decided selection of an equilibrium.
 
-When a rejected offer costs the approached agent c^app > 0, the surpluses of a pure
+When a rejected offer costs the approached agent κ > 0, the surpluses of a pure
 profile (each agent i with a target t_i, a neighbor or none) solve (the benchmark's
 working note, eq. (1))
 
     z_i = delta_i [q_i P_i + A_i r_i + (1 - q_i - A_i) z_i],
 
 where A_i = sum of q_l over the agents l whose target is i (the probability that i is
-approached), r_j = max(z_j - c^app, 0) is j's cutoff surplus under prices bounded to
+approached), r_j = max(z_j - κ, 0) is j's cutoff surplus under prices bounded to
 [c_s, v_b], and P_i = Sigma(i, t_i) - r_{t_i}, or z_i with no target. Every offer of the
 profile is taken as accepted at the receiver's cutoff surplus. An offer to a neighbor j is
 *available* to i when r_j <= Sigma(i, j), and is then worth Sigma(i, j) - r_j; no offer is
@@ -56,7 +56,7 @@ class Selection:
 
 
 def cutoff_surplus(system: CutoffSystem[Fraction], z: Mapping[str, Fraction], j: str) -> Fraction:
-    """Return r_j = max(z_j - c^app, 0), agent j's cutoff surplus under bounded prices.
+    """Return r_j = max(z_j - κ, 0), agent j's cutoff surplus under bounded prices.
 
     Parameters
     ----------
@@ -206,7 +206,7 @@ def _surpluses(
 ) -> dict[str, Fraction]:
     """Solve the surplus equations of a pure profile, guessing which r_j are 0.
 
-    The guess starts with no floored agent and becomes the agents with z_j < c^app,
+    The guess starts with no floored agent and becomes the agents with z_j < κ,
     until it is unchanged, as the reference implementation behind the test fixture does
     (``tests/data/README.md``).
 
@@ -234,7 +234,7 @@ def _linear_surpluses(
     target: Mapping[str, Target],
     floored: frozenset[str],
 ) -> dict[str, Fraction]:
-    """Solve the surplus equations with r_j = 0 for ``floored`` agents, z_j - c^app else.
+    """Solve the surplus equations with r_j = 0 for ``floored`` agents, z_j - κ else.
 
     Each equation involves only z_i and z of i's target, so
     z_i = intercept_i + slope_i z_{t_i}: a functional graph (each agent points to her

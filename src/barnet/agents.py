@@ -510,7 +510,7 @@ class LocalTalamas(Population):
         Parameters
         ----------
         approached_cost
-            The market's approached cost, c^app.
+            The market's approached cost, κ.
 
         Raises
         ------
