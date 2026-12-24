@@ -76,8 +76,8 @@
 | τ | Integer ≥ 0 | Delay in world periods before trade (baseline, D-T2; τ = 0 is immediate). In the alternating-offers variant: round index |
 | ō_i | Float | Outside option of agent i = best expected payoff from alternative partners |
 | Σ(b,s) | Float | Bilateral surplus = v_b − c_s (> 0 required for gains from trade) |
-| c^pro [`breakdown_cost.proposer` in configurations, `proposer_cost` on the market] | Float ≥ 0 | Breakdown cost paid by the proposer when her offer is rejected (Q-C, 2026-12-18; 0 in the baseline; > 0 whenever c^app > 0) |
-| c^app [`breakdown_cost.approached`, `approached_cost` on the market and the cutoff system] | Float ≥ 0 | Breakdown cost paid by the approached agent when she rejects an offer (Q-C, 2026-12-18; 0 in the baseline) |
+| $\kappa_{\mathrm p}$ (κ_p) [`breakdown_cost.proposer` in configurations, `proposer_cost` on the market] | Float ≥ 0 | Breakdown cost paid by the proposer when her offer is rejected (Q-C, 2026-12-18; 0 in the baseline; > 0 whenever κ > 0) |
+| $\kappa$ [`breakdown_cost.approached`, `approached_cost` on the market and the cutoff system] | Float ≥ 0 | Breakdown cost paid by the approached agent when she rejects an offer (Q-C, 2026-12-18; 0 in the baseline) |
 
 ---
 
@@ -129,7 +129,7 @@
 | — [`trade_network`], [`limit_submarkets`] | `Partition` | Submarket partitions: outcome → groups of agents; registered by name (`register_partition`, `partition_named`) |
 | — [`Metric`] | Component | `columns()`, `values(outcome, reference)`; registry `metrics`; `default_metrics()` |
 | W₁ [`w1_to_reference`] | Float ≥ 0 | Wasserstein-1 distance between P(G,k) and the reference run's distribution, ∫\|F − G\| (`wasserstein_1`); with `abs_dispersion_gap` (\|Δ\|), the `distance` metric |
-| — metric columns | Floats (missing if undefined) | `trade_rate`, `rejection_rate`, `idle_rate`; `price_mean`, `price_variance`; `welfare` (net of breakdown costs); `breakdown_cost` (opt-in: (c^pro + c^app) × rejection share); `dispersion_gap` (Δ); `decomposition.<partition>.` `within` (W), `between` (B), `gap_within` (Δ_W), `gap_between` (Δ_B), `group_count`, `price_range`, `cross_share`; market descriptors `n_b`, `n_s`, `n`, `links`, `mean_degree`, `degree_variance` (over all agents), `delta`, `chi` (common values) |
+| — metric columns | Floats (missing if undefined) | `trade_rate`, `rejection_rate`, `idle_rate`; `price_mean`, `price_variance`; `welfare` (net of breakdown costs); `breakdown_cost` (opt-in: (κ_p + κ) × rejection share); `dispersion_gap` (Δ); `decomposition.<partition>.` `within` (W), `between` (B), `gap_within` (Δ_W), `gap_between` (Δ_B), `group_count`, `price_range`, `cross_share`; market descriptors `n_b`, `n_s`, `n`, `links`, `mean_degree`, `degree_variance` (over all agents), `delta`, `chi` (common values) |
 | — [`simulate`] | → `EventLog` | A run played for `periods` periods: columns `proposer`, `receiver`, `price`, `outcome` (`PeriodEnd`: IDLE, REJECTED, TRADED); `same_history`; iterating yields `IdleEvent`, `OfferEvent`, `TradeEvent`, `ReplacementEvent` |
 | — [`atoms`] | `PriceAtom` (price, weight) | The atoms of P(G, k): accepted prices in increasing order, equal prices merged, weights summing to 1 |
 | — [`offers`] | Agent → Offer \| None | Each agent's stationary offer as proposer (receiver, price, accepted), None if she makes none |
@@ -152,7 +152,7 @@
 | $\chi_i$ [`chi`] | Float ∈ (0,1) | $\delta_i q_i/(1-\delta_i+\delta_i q_i)$; common δ, $q=1/n$: $\alpha=\delta/(\delta+(1-\delta)n)$ |
 | $\rho_i$ [`rho`] | Float | Equilibrium cutoff price: buyer accepts $p\le\rho_b$, seller accepts $p\ge\rho_s$; $\rho_b=v_b-r_b$, $\rho_s=c_s+r_s$ |
 | $z_i$ [`z`] | Float ≥ 0 | Equilibrium surplus; $z=r$ without breakdown costs, so $z_b=v_b-\rho_b$, $z_s=\rho_s-c_s$ |
-| $r_j$ [`cutoff_surplus`] | Float ≥ 0 | Cutoff surplus under bounded prices: $\max(z_j-c^{\mathrm{app}},0)$; $r=z$ at $c^{\mathrm{app}}=0$. Always subscripted, unlike the research notes' $r=(1-\delta)n$ |
+| $r_j$ [`cutoff_surplus`] | Float ≥ 0 | Cutoff surplus under bounded prices: $\max(z_j-\kappa,0)$; $r=z$ at $\kappa=0$. Always subscripted, unlike the research notes' $r=(1-\delta)n$ |
 | $A_i$ [`approach`, local name in `barnet.talamas.breakdown`] | Float ∈ [0,1] | Approach probability: $\sum_\ell q_\ell$ over the agents ℓ whose target is i |
 | — [`rounds`] | Integer ≥ 0 | `Equilibrium.rounds`: rounds of best responses the breakdown-cost selection took, the largest over components; 0 for Algorithm A. `LocalCutoffs.rounds`: its local model's |
 | $\operatorname{pp}(i)$ [`pp`] | Agent \| None | Preferred partner: buyer's neighbor with lowest $\rho_s$, seller's with highest $\rho_b$; None ⇒ dummy (never trades). With breakdown costs, the selected target |
@@ -224,4 +224,4 @@
 - **Normalization:** Unless stated otherwise, v_b ∈ [0,1] and c_s ∈ [0,1] with v_b > c_s (positive surplus).
 - **Stationarity:** When a (b,s) pair agrees, they are replaced by exact replicas: same type (v_b or c_s), same δ, same network edges. Types are *not* redrawn (Talamàs; design/README Decision 6).
 - **Agreement payoffs:** Seller's payoff = p − c_s; Buyer's payoff = v_b − p. Both discounted by δ^τ, τ = delay in world periods (τ = 0 immediate; D-T2).
-- **Disagreement payoffs:** A rejected offer gives no payoff that period, minus the breakdown costs: $c^{\mathrm{pro}}\ge0$ for the proposer and $c^{\mathrm{app}}\ge0$ for the approached agent, fixed, common to every agent in a role and common knowledge (Q-C, 2026-12-18; both 0 in the baseline; $c^{\mathrm{pro}}>0$ whenever $c^{\mathrm{app}}>0$); both agents stay in the market. Prices are bounded to $[c_s,v_b]$, so no trade leaves a trader below her type (2026-12-18).
+- **Disagreement payoffs:** A rejected offer gives no payoff that period, minus the breakdown costs: $\kappa_{\mathrm{p}}\ge0$ for the proposer and $\kappa\ge0$ for the approached agent, fixed, common to every agent in a role and common knowledge (Q-C, 2026-12-18; both 0 in the baseline; $\kappa_{\mathrm{p}}>0$ whenever $\kappa>0$); both agents stay in the market. Prices are bounded to $[c_s,v_b]$, so no trade leaves a trader below her type (2026-12-18).

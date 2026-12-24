@@ -57,10 +57,10 @@ $n$ steps, or by value iteration as an independent check
 ({func}`barnet.talamas.solve`). In exact arithmetic the inputs are read as fractions and
 the cutoffs are exact.
 
-With a **breakdown cost** paid by an agent who rejects an offer ($c^{\mathrm{app}} > 0$),
+With a **breakdown cost** paid by an agent who rejects an offer ($\kappa > 0$),
 the cutoffs above no longer describe the equilibrium, and equilibria need not be unique.
 Each agent then proposes to a **target** whose **cutoff surplus**
-$r_j = \max(z_j - c^{\mathrm{app}}, 0)$ the pair's gains cover, and an agent who is
+$r_j = \max(z_j - \kappa, 0)$ the pair's gains cover, and an agent who is
 approached also gains from rejecting:
 
 $$

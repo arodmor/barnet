@@ -53,7 +53,7 @@ class CutoffSystem[N: (float, Fraction)]:
     pinned
         Fixed surpluses for some agents.
     approached_cost
-        The approached cost c^app, what an agent pays for rejecting an offer (the market's
+        The approached cost κ, what an agent pays for rejecting an offer (the market's
         ``approached_cost``); 0 by default, then stored as zero in the system's
         arithmetic. A local model carries its market's.
     q

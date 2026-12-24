@@ -415,7 +415,7 @@ def welfare(outcome: Outcome) -> float:
     """Return welfare per period: gains from trade net of the breakdown costs paid.
 
     The gains from trade are the mean of v_b - c_s over periods. Each rejected offer
-    costs c^pro + c^app (the market's ``proposer_cost`` and ``approached_cost``), so
+    costs κ_p + κ (the market's ``proposer_cost`` and ``approached_cost``), so
     welfare subtracts :func:`breakdown_cost`. Without costs that is 0.0, and the value is
     the gains from trade exactly.
 
@@ -434,7 +434,7 @@ def welfare(outcome: Outcome) -> float:
 
 
 def breakdown_cost(outcome: Outcome) -> float:
-    """Return the breakdown costs paid per period: (c^pro + c^app) times the rejection mass.
+    """Return the breakdown costs paid per period: (κ_p + κ) times the rejection mass.
 
     Parameters
     ----------
@@ -457,7 +457,7 @@ def agent_surplus(outcome: Outcome) -> Mapping[str, float]:
     """Return each agent's surplus per period, net of the breakdown costs she paid.
 
     A trade gives v - p to its buyer and p - c to its seller. A rejected offer costs its
-    proposer c^pro and its receiver c^app. The surpluses sum to :func:`welfare` up to
+    proposer κ_p and its receiver κ. The surpluses sum to :func:`welfare` up to
     floating-point rounding.
 
     Parameters
